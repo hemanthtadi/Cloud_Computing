@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load-generator
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: load-generator
+  template:
+    metadata:
+      labels:
+        app: load-generator
+    spec:
+      containers:
+        - name: load-generator
+          image: localhost:32000/load-generator:v1
+          env:
+            - name: TARGET
+              value: "http://javabenchmarkapp:8080/primecheck"
+            - name: FREQUENCY
+              value: "1"

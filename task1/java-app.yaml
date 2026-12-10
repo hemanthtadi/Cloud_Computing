@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: javabenchmarkapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: javabenchmarkapp
+  template:
+    metadata:
+      labels:
+        app: javabenchmarkapp
+    spec:
+      containers:
+        - name: javabenchmarkapp
+          image: nclcloudcomputing/javabenchmarkapp
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: javabenchmarkapp
+spec:
+  type: NodePort
+  selector:
+    app: javabenchmarkapp
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30000
